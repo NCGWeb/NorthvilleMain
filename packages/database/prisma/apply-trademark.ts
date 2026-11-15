@@ -1,6 +1,6 @@
 /**
  * Adds the trademark sign to an existing database. Safe to run more than once, and it only changes text that still has the original (or the earlier "Northville™") wording:
- *  - switches the logo and the social card to the versions that carry the sign
+ *  - switches the logo and the social card to the versions that carry the sign above Northville (the full name with the sign is used in text only)
  *  - sets the footer trademark line and puts the sign after the full name on its first mention in the footer description
  *  - puts the sign after the full name on the first mention on the About page, and adds one sentence to the Intellectual Property part of the Terms page (a draft, for legal review)
  * Run: cd packages/database && npx tsx prisma/apply-trademark.ts   (with DATABASE_URL pointing at the database to update)
@@ -16,8 +16,8 @@ const MARKED = "Northville Consulting Group™";
 const EARLIER = "Northville™ Consulting Group";
 const NOTE = "Northville Consulting Group™ and its logo are trademarks of Northville Consulting Group.";
 const EARLIER_NOTES = ["Northville™ is a trademark of Northville Consulting Group.", "Northville™ and the Northville logo are trademarks of Northville Consulting Group."];
-const OLD_LOGOS = ["/seed/brand/logo-white-trim.png", "/seed/brand/logo-white-trim-tm.png"];
-const OLD_OG = ["/seed/brand/og-default.png", "/seed/brand/og-default-tm.png"];
+const OLD_LOGOS = ["/seed/brand/logo-white-trim.png", "/seed/brand/logo-white-trim-tm.png", "/seed/brand/logo-white-trim-mark.png"];
+const OLD_OG = ["/seed/brand/og-default.png", "/seed/brand/og-default-tm.png", "/seed/brand/og-default-mark.png"];
 
 type Block = { type: string; data: Record<string, unknown> };
 
@@ -43,13 +43,13 @@ async function editPage(slug: string, edit: (blocks: Block[]) => boolean) {
 async function main() {
   await setting("general", (v) => {
     let changed = false;
-    if (typeof v.logo === "string" && OLD_LOGOS.includes(v.logo)) { v.logo = "/seed/brand/logo-white-trim-mark.png"; changed = true; }
+    if (typeof v.logo === "string" && OLD_LOGOS.includes(v.logo)) { v.logo = "/seed/brand/logo-white-trim-tm-top.png"; changed = true; }
     if (!v.trademarkNote || EARLIER_NOTES.includes(String(v.trademarkNote))) { v.trademarkNote = NOTE; changed = true; }
     if (typeof v.footerBlurb === "string" && (v.footerBlurb.startsWith(NAME) || v.footerBlurb.startsWith(EARLIER)) && mark(v.footerBlurb) !== v.footerBlurb) { v.footerBlurb = mark(v.footerBlurb); changed = true; }
     return changed;
   });
   await setting("seo", (v) => {
-    if (typeof v.image === "string" && OLD_OG.includes(v.image)) { v.image = "/seed/brand/og-default-mark.png"; return true; }
+    if (typeof v.image === "string" && OLD_OG.includes(v.image)) { v.image = "/seed/brand/og-default-tm-top.png"; return true; }
     return false;
   });
   await editPage("about", (blocks) => {

@@ -46,7 +46,7 @@ export function MobileMenu({ viewAll, links, menu, extras, ctaLabel, ctaHref, lo
         <div role="dialog" aria-modal="true" aria-label="Menu" className="fixed inset-0 z-[70] flex flex-col overflow-y-auto bg-navy">
           <div className="flex h-16 shrink-0 items-center justify-between px-6">
             <Link href="/" onClick={close} aria-label={`${siteName}, home`}>
-              {logo && <Image src={logo} alt={siteName} width={977} height={197} className="h-9 w-auto" />}
+              {logo && <Image src={logo} alt={siteName} width={983} height={197} className="h-9 w-auto" />}
             </Link>
             <button type="button" aria-label="Close menu" onClick={close} className="grid h-10 w-10 place-items-center text-white"><X /></button>
           </div>

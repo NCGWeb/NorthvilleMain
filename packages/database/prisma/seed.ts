@@ -63,7 +63,7 @@ async function main() {
       siteName: "Northville Consulting Group",
       tagline: "Integrated strategy, finance and transaction advisory",
       footerBlurb: "Northville Consulting Group™ helps businesses grow, backed by dedicated experts across finance, legal, marketing and strategy. Think of us as an extension of your team.",
-      logo: "/seed/brand/logo-white-trim-mark.png",
+      logo: "/seed/brand/logo-white-trim-tm-top.png",
       copyright: "Northville Consulting Group",
       trademarkNote: "Northville Consulting Group™ and its logo are trademarks of Northville Consulting Group.",
     },
@@ -115,7 +115,7 @@ async function main() {
     seo: {
       titleSuffix: "| Northville Consulting Group",
       description: "Northville Consulting Group is an integrated strategy, finance and transaction advisory partner for established and scaling businesses in India, the US, the UK and the UAE.",
-      image: "/seed/brand/og-default-mark.png",
+      image: "/seed/brand/og-default-tm-top.png",
     },
   };
   for (const [key, value] of Object.entries(settings)) {

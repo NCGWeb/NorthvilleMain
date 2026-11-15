@@ -11,7 +11,7 @@ type Meta = { title: string; description?: string; path: string; image?: string 
 export async function buildMetadata(m: Meta): Promise<Metadata> {
   const s = await getSettings();
   const description = m.description || s.seo.description;
-  const image = abs(m.image || s.seo.image || "/seed/brand/og-default-mark.png");
+  const image = abs(m.image || s.seo.image || "/seed/brand/og-default-tm-top.png");
   // Full brand ending if the title still fits in a Google result (about 65 characters), else the short ending.
   const fullTitle = resolveTitle(m.title, m.path, s.seo);
   return {
