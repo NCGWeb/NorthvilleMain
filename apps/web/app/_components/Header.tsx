@@ -15,7 +15,7 @@ export async function Header({ barHeight = 0 }: { barHeight?: number }) {
     <HeaderShell barHeight={barHeight}>
       <div className="mx-auto flex h-16 max-w-[1120px] items-center justify-between px-6 lg:px-8">
         <Link href="/" aria-label={`${s.general.siteName}, home`} className="shrink-0">
-          {s.general.logo && <Image src={s.general.logo} alt={s.general.siteName} width={937} height={197} priority className="h-9 w-auto" />}
+          {s.general.logo && <Image src={s.general.logo} alt={s.general.siteName} width={983} height={197} priority className="h-9 w-auto" />}
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">

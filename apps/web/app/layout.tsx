@@ -40,7 +40,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     "@graph": [
       {
         "@type": ["Organization", "ProfessionalService"], "@id": orgId, name: s.general.siteName, url: SITE_URL,
-        logo: abs("/icon.png"), image: abs(s.seo.image ?? "/seed/brand/og-default.png"), description: s.seo.description, email: s.contact.email,
+        logo: abs("/icon.png"), image: abs(s.seo.image ?? "/seed/brand/og-default-tm.png"), description: s.seo.description, email: s.contact.email,
         telephone: phones[0], sameAs, areaServed: ["IN", "US", "GB", "AE"], priceRange: "$$",
         knowsAbout: services.map((x) => x.name),
         founder: leaders.map((p) => ({ "@type": "Person", name: p.name, jobTitle: p.designation, ...(p.linkedinUrl ? { sameAs: [p.linkedinUrl] } : {}) })),
@@ -49,7 +49,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       },
       ...offices.map((o) => ({
         "@type": "ProfessionalService", "@id": abs(`/#office-${o.city.toLowerCase().replace(/[^a-z]+/g, "-")}`), name: `${s.general.siteName}, ${o.city}`, url: abs("/contact"),
-        parentOrganization: { "@id": orgId }, telephone: phones[0], email: s.contact.email, image: abs(s.seo.image ?? "/seed/brand/og-default.png"),
+        parentOrganization: { "@id": orgId }, telephone: phones[0], email: s.contact.email, image: abs(s.seo.image ?? "/seed/brand/og-default-tm.png"),
         address: { "@type": "PostalAddress", streetAddress: o.address.replace(new RegExp(`,?\\s*${o.city}\\s*\\d{0,6}\\s*$`), ""), addressLocality: o.city, addressRegion: REGION[o.city], postalCode: postal(o.address), addressCountry: "IN" },
         ...(o.mapUrl ? { hasMap: o.mapUrl } : {}),
       })),

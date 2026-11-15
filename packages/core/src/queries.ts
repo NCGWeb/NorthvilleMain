@@ -5,7 +5,7 @@ import { UI_TEXT_DEFAULTS, type BlockData } from "@northville/content";
 /** Read helpers for the public website. The admin never goes through these. */
 
 export type Settings = {
-  general: { siteName: string; tagline: string; footerBlurb: string; logo: string | null; copyright: string; servicePageCta: string | null };
+  general: { siteName: string; tagline: string; footerBlurb: string; logo: string | null; copyright: string; servicePageCta: string | null; trademarkNote: string };
   contact: { email: string; hrEmail: string; phones: string[]; whatsappNumber: string; whatsappMessage: string; officeHours: string; responseTime: string; enquiryRecipient: string };
   social: { linkedin: string; instagram: string; facebook: string; x: string; youtube: string };
   navigation: { mainLinks: { label: string; href: string }[]; servicesMenuLinks: { label: string; href: string }[]; ctaLabel: string; ctaHref: string; footerLinks: { label: string; href: string }[]; legalLinks: { label: string; href: string }[] };
@@ -20,7 +20,7 @@ export const getSettings = cache(async function getSettings(): Promise<Settings>
   const byKey = Object.fromEntries(rows.map((r) => [r.key, r.value]));
   const d = <T,>(k: string, fallback: T): T => ({ ...fallback, ...((byKey[k] as object) ?? {}) }) as T;
   return {
-    general: d("general", { siteName: "Northville Consulting Group", tagline: "", footerBlurb: "", logo: null, copyright: "Northville Consulting Group", servicePageCta: null }),
+    general: d("general", { siteName: "Northville Consulting Group", tagline: "", footerBlurb: "", logo: null, copyright: "Northville Consulting Group", servicePageCta: null, trademarkNote: "" }),
     contact: d("contact", { email: "", hrEmail: "", phones: [], whatsappNumber: "", whatsappMessage: "", officeHours: "", responseTime: "", enquiryRecipient: "" }),
     social: d("social", { linkedin: "", instagram: "", facebook: "", x: "", youtube: "" }),
     navigation: d("navigation", { mainLinks: [], servicesMenuLinks: [], ctaLabel: "", ctaHref: "", footerLinks: [], legalLinks: [] }),

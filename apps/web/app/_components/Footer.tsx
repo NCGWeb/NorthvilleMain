@@ -12,7 +12,7 @@ export async function Footer() {
     <footer className="bg-navy text-white">
       <div className="mx-auto grid max-w-[1120px] grid-cols-2 gap-x-6 gap-y-10 px-6 py-14 lg:px-8 md:grid-cols-12 md:gap-12">
         <div className="col-span-2 md:col-span-4">
-          {s.general.logo && <Image src={s.general.logo} alt={s.general.siteName} width={937} height={197} className="h-10 w-auto" />}
+          {s.general.logo && <Image src={s.general.logo} alt={s.general.siteName} width={983} height={197} className="h-10 w-auto" />}
           <p className="mt-5 max-w-sm text-[15px] leading-relaxed text-white/70">{s.general.footerBlurb}</p>
           <div className="mt-6 flex gap-3">
             {social.map(({ key, label, Icon }) => (
@@ -48,7 +48,10 @@ export async function Footer() {
       </div>
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-[1120px] flex-col gap-3 px-6 py-5 text-sm text-white/60 sm:flex-row sm:items-center sm:justify-between lg:px-8">
-          <p>© {new Date().getFullYear()} {s.general.copyright}. {s.text.footerRights}</p>
+          <div>
+            <p>© {new Date().getFullYear()} {s.general.copyright}. {s.text.footerRights}</p>
+            {s.general.trademarkNote && <p className="mt-1 text-white/50">{s.general.trademarkNote}</p>}
+          </div>
           <ul className="flex gap-6">
             {s.navigation.legalLinks.map((l) => (<li key={l.href}><SmartLink href={l.href} className="hover:text-white">{l.label}</SmartLink></li>))}
           </ul>

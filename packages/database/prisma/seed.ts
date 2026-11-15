@@ -62,9 +62,10 @@ async function main() {
     general: {
       siteName: "Northville Consulting Group",
       tagline: "Integrated strategy, finance and transaction advisory",
-      footerBlurb: "Northville Consulting Group helps businesses grow, backed by dedicated experts across finance, legal, marketing and strategy. Think of us as an extension of your team.",
-      logo: "/seed/brand/logo-white-trim.png",
+      footerBlurb: "Northville™ Consulting Group helps businesses grow, backed by dedicated experts across finance, legal, marketing and strategy. Think of us as an extension of your team.",
+      logo: "/seed/brand/logo-white-trim-tm.png",
       copyright: "Northville Consulting Group",
+      trademarkNote: "Northville™ is a trademark of Northville Consulting Group.",
     },
     contact: {
       email: "hello@northvilleconsultinggroup.com",
@@ -114,7 +115,7 @@ async function main() {
     seo: {
       titleSuffix: "| Northville Consulting Group",
       description: "Northville Consulting Group is an integrated strategy, finance and transaction advisory partner for established and scaling businesses in India, the US, the UK and the UAE.",
-      image: "/seed/brand/og-default.png",
+      image: "/seed/brand/og-default-tm.png",
     },
   };
   for (const [key, value] of Object.entries(settings)) {
@@ -270,7 +271,7 @@ async function main() {
       seoTitle: "About Us",
       seoDescription: "An integrated strategy, finance and transaction advisory partner, embedded with leadership across strategy, finance, deals, tax, legal and marketing.",
       blocks: [
-        b("hero", { size: "compact", heading: "Who Are We?", subtext: "Northville Consulting Group is an integrated strategy, finance and transaction advisory partner for established and scaling businesses.", primaryLabel: "", primaryHref: "", secondaryLabel: "", secondaryHref: "", image: null }),
+        b("hero", { size: "compact", heading: "Who Are We?", subtext: "Northville™ Consulting Group is an integrated strategy, finance and transaction advisory partner for established and scaling businesses.", primaryLabel: "", primaryHref: "", secondaryLabel: "", secondaryHref: "", image: null }),
         b("imageText", { heading: "Senior Expertise Without the Cost of a Large In-House Function", body: "We work embedded with leadership across strategy, finance, transactions, tax, legal and marketing. One accountable team, so advice on a deal, a tax position and a contract is designed together instead of handed between firms.", bullets: [], image: "/seed/services/people.jpeg", imageSide: "right", ctaLabel: "See Our Services", ctaHref: "/services" }),
         b("cardGrid", { heading: "Mission and Vision", intro: "", items: [{ title: "Our Mission", body: "Turning strategic vision into real-world performance, and helping business leaders solve challenges and drive sustained growth." }, { title: "Our Vision", body: "Empower. Enable. Innovate. We empower our clients, enable their growth and drive innovative solutions." }] }),
         b("team", { heading: "The People Behind the Firm", intro: "", show: "leadership" }),
@@ -341,7 +342,7 @@ async function main() {
       seoTitle: "Terms and Conditions", seoDescription: "The terms that apply when you use the Northville Consulting Group website.",
       blocks: [
         b("hero", { size: "compact", heading: "Terms and Conditions", subtext: "", primaryLabel: "", primaryHref: "", secondaryLabel: "", secondaryHref: "", image: null }),
-        b("textSection", { heading: "", align: "left", body: "<p><strong>Draft for legal review.</strong> The Wix site carried only a template here. Replace this with your reviewed terms.</p><h2>Use of This Website</h2><p>The content on this site is general information, not professional advice. Engagements are governed by a written agreement between you and Northville Consulting Group.</p><h2>Intellectual Property</h2><p>All content, logos and design on this site belong to Northville Consulting Group or its licensors and may not be reused without permission.</p><h2>Liability</h2><p>We take care to keep the site accurate but give no warranty that it is complete or current.</p>" }),
+        b("textSection", { heading: "", align: "left", body: "<p><strong>Draft for legal review.</strong> The Wix site carried only a template here. Replace this with your reviewed terms.</p><h2>Use of This Website</h2><p>The content on this site is general information, not professional advice. Engagements are governed by a written agreement between you and Northville Consulting Group.</p><h2>Intellectual Property</h2><p>All content, logos and design on this site belong to Northville Consulting Group or its licensors and may not be reused without permission. Northville™ and the Northville logo are trademarks of Northville Consulting Group.</p><h2>Liability</h2><p>We take care to keep the site accurate but give no warranty that it is complete or current.</p>" }),
       ],
     },
   ];
