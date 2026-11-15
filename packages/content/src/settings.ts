@@ -24,7 +24,7 @@ export const SETTING_GROUPS: SettingGroup[] = [
       { kind: "image", name: "logo", label: "Logo (white, for dark backgrounds)", where: "Header and footer.", help: "PNG with transparent background." },
       { kind: "ref", name: "servicePageCta", label: "Strip at the bottom of every service page", collection: "shared", where: "Bottom of every service page.", help: "Pick one of your Reusable sections, for example Contact us strip." },
       { kind: "text", name: "copyright", label: "Copyright line", where: "Very bottom of every page.", help: "The year is added automatically." },
-      { kind: "text", name: "trademarkNote", label: "Trademark line", where: "Very bottom of every page, under the copyright line.", help: "For example: Northville™ is a trademark of Northville Consulting Group. Use the ™ sign for an unregistered mark. Change it to ® only after the mark is officially registered. Leave empty to hide the line.", maxLength: 140 },
+      { kind: "text", name: "trademarkNote", label: "Trademark line", where: "Very bottom of every page, under the copyright line.", help: "For example: Northville Consulting Group™ and its logo are trademarks of Northville Consulting Group. Use the ™ sign for an unregistered mark. Change it to ® only after the mark is officially registered. Leave empty to hide the line.", maxLength: 140 },
     ],
   },
   {
