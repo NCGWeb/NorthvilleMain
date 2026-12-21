@@ -32,7 +32,7 @@ export async function BlogList({ data, category }: BlockProps & { category?: str
             <article className="group">
               <Link href={`/blog/${p.slug}`} className="block">
                 <div className="relative aspect-[16/10] overflow-hidden bg-gradient-to-br from-navy to-royal">
-                  {p.coverUrl && <Image src={p.coverUrl} alt="" fill sizes="(min-width:1024px) 30vw, (min-width:640px) 45vw, 100vw" className="zoom-img object-cover" />}
+                  {p.coverUrl && <Image src={p.coverUrl} alt={p.title} fill sizes="(min-width:1024px) 30vw, (min-width:640px) 45vw, 100vw" className="zoom-img object-cover" />}
                 </div>
                 <div className="pt-4">
                   <p className="text-sm font-medium text-royal">{p.category?.name ?? "Insights"} <span className="text-muted">· {dateFmt(p.publishedAt)}</span></p>

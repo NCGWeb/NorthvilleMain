@@ -53,7 +53,7 @@ describe("admin API routes", () => {
   walk(path.resolve(__dirname, "../api"));
   it("finds the routes", () => expect(files.length).toBeGreaterThan(10));
   it.each(files.map((f) => [path.relative(path.resolve(__dirname, "../api"), f), f]))("%s checks permission", (rel, file) => {
-    if (OPEN.some((o) => String(rel).startsWith(o))) return;
+    if (OPEN.some((o) => String(rel).replaceAll("\\", "/").startsWith(o))) return;
     expect(readFileSync(file, "utf8")).toMatch(/apiUser\(/);
   });
 });

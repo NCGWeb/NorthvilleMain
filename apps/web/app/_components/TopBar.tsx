@@ -7,7 +7,7 @@ export function TopBar({ a }: { a: Settings["announcement"] }) {
   if (!a.enabled || !a.title) return null;
   const inner = (
     <div className={`${WRAP} flex h-[52px] items-center justify-center gap-4 text-sm text-ink`}>
-      {a.badge && <Image src={a.badge} alt="" width={40} height={40} priority className="h-9 w-9 shrink-0" />}
+      {a.badge && <Image src={a.badge} alt={a.title} width={40} height={40} priority className="h-9 w-9 shrink-0" />}
       <p className="truncate font-sans"><strong className="font-semibold text-navy">{a.title}</strong>{a.text && <span className="hidden sm:inline"> <span className="text-ink/50">|</span> {a.text}</span>}</p>
     </div>
   );

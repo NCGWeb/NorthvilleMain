@@ -15,13 +15,13 @@ export type CaseTab = { id: string; name: string };
  * One case study card. Every card has the same parts in the same order: area of work, headline result, client, summary, link.
  * No pictures here, so the list stays calm and even. The screenshots live on the case study's own page.
  */
-export function CaseCardView({ c, read }: { c: CaseCard; read: string; eager?: boolean }) {
+export function CaseCardView({ c, read, as: Name = "h3" }: { c: CaseCard; read: string; eager?: boolean; as?: "h2" | "h3" }) {
   return (
     <Link href={`/case-studies/${c.slug}`} className="group flex h-full flex-col border-t-2 border-navy pt-5 transition-colors duration-300 hover:border-royal">
       <p className="font-sans text-sm text-muted">{[c.domainNames[0], c.industry].filter(Boolean).join("  |  ")}</p>
       <p className="mt-8 font-sans text-[2.5rem] font-semibold leading-none tracking-tight text-navy sm:text-[2.75rem]"><Metric value={c.metricValue} /></p>
       <p className="mt-2 font-sans text-[15px] text-steel">{c.metricLabel}</p>
-      <h3 className="mt-8 text-xl text-navy transition-colors group-hover:text-royal">{c.clientName}</h3>
+      <Name className="mt-8 text-xl text-navy transition-colors group-hover:text-royal">{c.clientName}</Name>
       <p className="mt-2 line-clamp-3 text-[15px] leading-relaxed text-ink/75">{c.summary}</p>
       <span className="mt-auto inline-flex items-center gap-1.5 pt-6 text-[15px] font-semibold text-royal">{read} <ArrowRight size={15} aria-hidden className="transition-transform duration-200 group-hover:translate-x-0.5" /></span>
     </Link>
@@ -29,7 +29,7 @@ export function CaseCardView({ c, read }: { c: CaseCard; read: string; eager?: b
 }
 
 /** The full list with filter tabs. Every card is in the page HTML, so search engines see them all. */
-export function CaseStudiesBrowser({ cards, tabs, allLabel, filterLabel, read }: { cards: CaseCard[]; tabs: CaseTab[]; allLabel: string; filterLabel: string; read: string }) {
+export function CaseStudiesBrowser({ cards, tabs, allLabel, filterLabel, read, cardHeading }: { cardHeading?: "h2" | "h3"; cards: CaseCard[]; tabs: CaseTab[]; allLabel: string; filterLabel: string; read: string }) {
   const [active, setActive] = useState("all");
   const [touched, setTouched] = useState(false);
   const shown = active === "all" ? cards : cards.filter((c) => c.domainIds.includes(active));
@@ -53,9 +53,9 @@ export function CaseStudiesBrowser({ cards, tabs, allLabel, filterLabel, read }:
         {shown.map((c, i) => (
           <li key={c.id}>
             {touched ? (
-              <div className="case-in h-full" style={{ "--i": i } as React.CSSProperties}><CaseCardView c={c} read={read} eager /></div>
+              <div className="case-in h-full" style={{ "--i": i } as React.CSSProperties}><CaseCardView c={c} read={read} eager as={cardHeading} /></div>
             ) : (
-              <Reveal delay={(i % 3) * 110} className="h-full"><CaseCardView c={c} read={read} eager={i < 3} /></Reveal>
+              <Reveal delay={(i % 3) * 110} className="h-full"><CaseCardView c={c} read={read} eager={i < 3} as={cardHeading} /></Reveal>
             )}
           </li>
         ))}

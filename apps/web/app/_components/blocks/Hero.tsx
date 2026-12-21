@@ -13,7 +13,7 @@ export function Hero({ data, first }: BlockProps) {
     <section className={`mesh relative flex flex-col justify-end overflow-hidden pt-16 text-white`} style={{ minHeight: large ? "calc(100svh - var(--bar-h, 0px))" : "44svh" }}>
       {image && (
         <>
-          <Image src={image} alt="" fill priority sizes="100vw" className="object-cover opacity-30 mix-blend-luminosity" />
+          <Image src={image} alt={str(data.heading)} fill priority sizes="100vw" className="object-cover opacity-30 mix-blend-luminosity" />
           <div className="absolute inset-0 bg-gradient-to-r from-navy/80 via-navy/40 to-transparent" />
         </>
       )}

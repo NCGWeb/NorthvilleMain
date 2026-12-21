@@ -30,7 +30,7 @@ export async function CaseStudies({ data }: BlockProps) {
           <div className="mt-12"><TextLink href="/case-studies">{s.text.caseAllStudies}</TextLink></div>
         </>
       ) : (
-        <CaseStudiesBrowser cards={cards} tabs={domains.map((d) => ({ id: d.id, name: d.name }))} allLabel={s.text.caseAll} filterLabel={s.text.caseFilterLabel} read={s.text.caseRead} />
+        <CaseStudiesBrowser cardHeading={str(data.heading) ? "h3" : "h2"} cards={cards} tabs={domains.map((d) => ({ id: d.id, name: d.name }))} allLabel={s.text.caseAll} filterLabel={s.text.caseFilterLabel} read={s.text.caseRead} />
       )}
     </Section>
   );
