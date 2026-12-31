@@ -49,7 +49,7 @@ export function CallbackForm({ idPrefix }: { idPrefix: string }) {
   );
 }
 
-/** One popup for the page. Any element marked data-callback opens it. */
+/** One popup for the fundraising pages. It opens by itself 6 seconds into every visit, and from any element marked data-callback. */
 export function CallbackDialog() {
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
@@ -59,7 +59,9 @@ export function CallbackDialog() {
       ref.current?.showModal();
     };
     document.addEventListener("click", onClick);
-    return () => document.removeEventListener("click", onClick);
+    // Left closed if the menu or this popup is already open.
+    const timer = setTimeout(() => { if (!document.querySelector("dialog[open]")) ref.current?.showModal(); }, 6000);
+    return () => { clearTimeout(timer); document.removeEventListener("click", onClick); };
   }, []);
 
   return (
