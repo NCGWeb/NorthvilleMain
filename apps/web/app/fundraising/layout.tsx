@@ -30,7 +30,7 @@ export default async function FundraisingLayout({ children }: { children: React.
             <span className="hidden font-sans font-semibold text-white md:block">{PHONE}</span>
             <Callback small />
           </div>
-          <MobileNav />
+          <MobileNav logo={logo} />
         </div>
       </header>
 

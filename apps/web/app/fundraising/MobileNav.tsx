@@ -1,28 +1,37 @@
 "use client";
 import Link from "next/link";
-import { useState } from "react";
+import { useRef, type ReactNode } from "react";
 import { Menu, X } from "lucide-react";
 import { NAV, PHONE } from "./content";
 import { Callback } from "./parts";
 
-/** Hamburger menu for phones and tablets. */
-export function MobileNav() {
-  const [open, setOpen] = useState(false);
+/** Full screen hamburger menu for phones and tablets. */
+export function MobileNav({ logo }: { logo: ReactNode }) {
+  const ref = useRef<HTMLDialogElement>(null);
+  const lock = (on: boolean) => { document.documentElement.style.overflow = on ? "hidden" : ""; };
+  const close = () => { ref.current?.close(); lock(false); };
+
   return (
     <div className="lg:hidden">
-      <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="fundraising-menu" aria-label={open ? "Close menu" : "Open menu"} className="-mr-2 grid h-11 w-11 place-items-center text-white">
-        {open ? <X size={24} aria-hidden /> : <Menu size={24} aria-hidden />}
+      <button type="button" onClick={() => { ref.current?.showModal(); lock(true); }} aria-haspopup="dialog" aria-label="Open menu" className="-mr-2 grid h-11 w-11 place-items-center text-white">
+        <Menu size={24} aria-hidden />
       </button>
-      {open && (
-        // Any tap inside (a link or the callback button) closes the menu.
-        <div id="fundraising-menu" onClick={() => setOpen(false)} className="absolute inset-x-0 top-full max-h-[75dvh] overflow-y-auto border-t border-white/10 bg-navy px-6 pb-6 pt-2 font-sans">
-          <nav aria-label="Page">
-            {NAV.map((l) => <Link key={l.href} href={l.href} className="block border-b border-white/10 py-3.5 text-base font-medium text-white">{l.label}</Link>)}
+      <dialog ref={ref} aria-label="Menu" onClose={() => lock(false)} className="m-0 h-dvh max-h-none w-screen max-w-none overflow-y-auto bg-navy p-0 text-white">
+        {/* Any tap on a link or button closes the menu. */}
+        <div onClick={(e) => { if ((e.target as Element).closest("a,button")) close(); }} className="flex min-h-full flex-col px-6 pb-8 font-sans">
+          <div className="flex items-center justify-between gap-4 border-b border-white/10 py-3">
+            <Link href="/fundraising">{logo}</Link>
+            <button type="button" aria-label="Close menu" className="-mr-2 grid h-11 w-11 shrink-0 place-items-center"><X size={24} aria-hidden /></button>
+          </div>
+          <nav aria-label="Page" className="pt-2">
+            {NAV.map((l) => <Link key={l.href} href={l.href} className="block border-b border-white/10 py-4 text-lg font-medium">{l.label}</Link>)}
           </nav>
-          <p className="py-4 font-semibold text-white">{PHONE}</p>
-          <Callback />
+          <div className="mt-auto pt-8">
+            <p className="mb-4 font-semibold">{PHONE}</p>
+            <Callback />
+          </div>
         </div>
-      )}
+      </dialog>
     </div>
   );
 }
