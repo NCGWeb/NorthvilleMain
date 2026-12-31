@@ -21,12 +21,12 @@ export const HERO = {
 };
 
 export const STATS = [
-  { value: "XXXX", label: "Active Investors" },
-  { value: "XX cr", label: "Funding Raised" },
-  { value: "XXX", label: "Pitch Decks, Business Plans" },
-  { value: "XXX", label: "Startups Assisted for fundraising" },
-  { value: "XX", label: "Debt Partners" },
-  { value: "XX", label: "MOUs signed with Incubators" },
+  { value: "904", label: "Active investors" },
+  { value: "₹30 Cr", label: "Value of term sheets signed" },
+  { value: "56", label: "Pitch decks and business plans prepared or reviewed" },
+  { value: "108", label: "Startups assisted for fundraising" },
+  { value: "6", label: "Debt partners" },
+  { value: "11", label: "MOUs signed" },
 ];
 
 export const LOGO_ROWS = [
