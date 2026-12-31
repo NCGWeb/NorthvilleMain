@@ -29,10 +29,18 @@ export const STATS = [
   { value: "11", label: "MOUs signed" },
 ];
 
-export const LOGO_ROWS = [
+export type Logo = { name: string; src: string; width: number; height: number };
+
+export const LOGO_ROWS: { heading: string; label: string; count: number; logos?: Logo[] }[] = [
   { heading: "Startup Portfolio", label: "Startup logo", count: 15 },
   { heading: "Equity Partners", label: "Partner logo", count: 20 },
-  { heading: "Debt Partners", label: "Lender logo", count: 15 },
+  { heading: "Debt Partners", label: "Lender logo", count: 5, logos: [
+      { name: "Partner logo", src: "/seed/fundraising/partner-mark.webp", width: 160, height: 160 },
+      { name: "HDFC Bank", src: "/seed/fundraising/hdfc-bank.webp", width: 320, height: 77 },
+      { name: "ICICI Bank", src: "/seed/fundraising/icici-bank.webp", width: 320, height: 77 },
+      { name: "Recur", src: "/seed/fundraising/recur.webp", width: 320, height: 134 },
+      { name: "Standard Chartered", src: "/seed/fundraising/standard-chartered.webp", width: 320, height: 145 },
+    ] },
 ];
 
 export const SERVICES = [

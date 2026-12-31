@@ -1,5 +1,6 @@
+import Image from "next/image";
 import { Reveal } from "../_components/Reveal";
-import { HERO } from "./content";
+import { HERO, type Logo } from "./content";
 import { WRAP, buttonClass } from "../_components/ui";
 
 export const Callback = ({ small }: { small?: boolean }) => (
@@ -17,14 +18,16 @@ export function Band({ id, title, children, as: Tag = "h2" }: { id?: string; tit
   );
 }
 
-export function Logos({ label, count }: { label: string; count: number }) {
+export function Logos({ label, count, logos }: { label: string; count: number; logos?: Logo[] }) {
   // Phones: one sliding row, with a second copy of the tiles to make the loop seamless. Larger screens: a grid.
   return (
     <div className="overflow-hidden motion-reduce:overflow-x-auto">
       <ul className="logo-slide flex w-max sm:grid sm:w-auto sm:grid-cols-4 sm:gap-2 md:grid-cols-5" style={{ ["--t" as string]: `${count * 3}s` }}>
         {Array.from({ length: count * 2 }, (_, i) => (
           <li key={i} aria-hidden={i >= count || undefined} className={`mr-2 w-32 shrink-0 sm:mr-0 sm:w-auto ${i >= count ? "sm:hidden motion-reduce:hidden" : ""}`}>
-            <div className="lift grid h-24 place-items-center border border-line bg-white px-2 text-center font-sans text-xs text-muted transition-colors hover:border-royal hover:text-royal">{label}</div>
+            <div className="lift grid h-24 place-items-center border border-line bg-white px-2 text-center font-sans text-xs text-muted transition-colors hover:border-royal hover:text-royal">
+              {logos ? <Image src={logos[i % count]!.src} alt={i < count ? logos[i % count]!.name : ""} width={logos[i % count]!.width} height={logos[i % count]!.height} sizes="160px" className="max-h-16 w-auto max-w-full object-contain" /> : label}
+            </div>
           </li>
         ))}
       </ul>

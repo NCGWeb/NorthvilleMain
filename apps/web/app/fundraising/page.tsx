@@ -44,7 +44,7 @@ export default function Fundraising() {
 
       <Band title={portfolio!.heading}><Logos label={portfolio!.label} count={portfolio!.count} /></Band>
       {partners.map((row) => (
-        <Band key={row.heading} title={row.heading}><Logos label={row.label} count={row.count} /></Band>
+        <Band key={row.heading} title={row.heading}><Logos label={row.label} count={row.count} logos={row.logos} /></Band>
       ))}
 
       <Band id="services" title="Our Services">
