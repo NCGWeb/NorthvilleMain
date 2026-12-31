@@ -2,7 +2,9 @@
  * Draft wording for the fundraising page preview. Once approved, this moves into CMS blocks so it can be edited in the admin.
  * Anything in [square brackets] is a placeholder waiting for a real Northville fact.
  */
-export const PHONE = "Number coming soon";
+export const PHONE = "+91 76785 58902";
+export const PHONE_HREF = "tel:+917678558902";
+export const WHATSAPP_MESSAGE = "Hello Northville, I would like to talk about fundraising.";
 
 export const NAV = [
   { label: "Home", href: "/fundraising" },
