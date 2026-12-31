@@ -1,7 +1,7 @@
 import { ImageIcon } from "lucide-react";
 import { Reveal } from "../_components/Reveal";
 import { WRAP } from "../_components/ui";
-import { FAQS, HERO, LOGO_ROWS, PHONE, SERVICES, STATS, TESTIMONIALS } from "./content";
+import { FAQS, HERO, LOGO_ROWS, SERVICES, STATS, TESTIMONIALS } from "./content";
 import { Band, Callback, Logos } from "./parts";
 
 export default function Fundraising() {
@@ -20,7 +20,6 @@ export default function Fundraising() {
           <h1 className="text-[2.5rem] leading-[1.1] sm:text-5xl lg:text-[3.5rem]">{HERO.heading}</h1>
           <p className="mt-5 text-lg text-white/80">{HERO.intro}</p>
           <div className="mt-6"><Callback /></div>
-          <p className="mt-4 font-sans font-semibold md:hidden">{PHONE}</p>
         </div>
         <figure className="hero-in">
           <div className="grid aspect-video place-items-center border border-white/25 bg-white/5 font-sans text-sm text-white/70">

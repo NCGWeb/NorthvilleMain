@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useRef, type ReactNode } from "react";
 import { Menu, X } from "lucide-react";
-import { NAV, PHONE } from "./content";
+import { NAV, PHONE, PHONE_HREF } from "./content";
 import { Callback } from "./parts";
 
 /** Full screen hamburger menu for phones and tablets. */
@@ -27,7 +27,7 @@ export function MobileNav({ logo }: { logo: ReactNode }) {
             {NAV.map((l) => <Link key={l.href} href={l.href} className="block border-b border-white/10 py-4 text-lg font-medium">{l.label}</Link>)}
           </nav>
           <div className="mt-auto pt-8">
-            <p className="mb-4 font-semibold">{PHONE}</p>
+            <p className="mb-4 font-semibold"><a href={PHONE_HREF}>{PHONE}</a></p>
             <Callback />
           </div>
         </div>
