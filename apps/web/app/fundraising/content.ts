@@ -6,11 +6,8 @@ export const PHONE = "Number coming soon";
 
 export const NAV = [
   { label: "Home", href: "#top" },
-  { label: "Investor Meetings", href: "#investor-meetings" },
   { label: "Services", href: "#services" },
-  { label: "About Us", href: "#about" },
   { label: "FAQs", href: "#faqs" },
-  { label: "Contact Us", href: "#contact" },
 ];
 
 export const HERO = {
@@ -49,23 +46,6 @@ export const SERVICES = [
 
 export const TESTIMONIALS = [1, 2, 3];
 
-export const MEETINGS = {
-  heading: "Investor meetings",
-  intro: "Meetings we arrange between founders and investors, in India and abroad, will be shown here.",
-  logos: 12,
-};
-
-export const ABOUT = {
-  heading: "About us",
-  text: [
-    "Northville Consulting Group is an integrated strategy, finance and transaction advisory firm working across India, the US, the UK and the UAE.",
-    "We help founders get ready to raise money and support them through the process: the story, the numbers, the documents and the investor conversations.",
-  ],
-  teamHeading: "Our team",
-};
-
-export const TEAM = [1, 2, 3];
-
 export const FAQS = [
   { q: "Who is this service for?", a: "Founders and growing businesses preparing to raise equity, debt or grant funding." },
   { q: "Do you guarantee funding?", a: "No. Investors and lenders make their own decisions. Our work is to prepare you well and put you in front of suitable ones." },
@@ -73,11 +53,6 @@ export const FAQS = [
   { q: "What does it cost?", a: "Fees depend on the service and the size of the raise. We explain them in writing before any work starts." },
   { q: "How long does a raise take?", a: "It varies with your stage, sector and the type of funding. We give you an estimate after reviewing your business." },
 ];
-
-export const CONTACT = {
-  heading: "Contact us",
-  intro: "Leave your details and our team will contact you.",
-};
 
 export const POPUP = {
   heading: "Get A Call Back!",

@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ImageIcon, UserRound } from "lucide-react";
+import { ImageIcon } from "lucide-react";
 import { getSettings } from "@northville/core";
 import { WRAP } from "../_components/ui";
-import { CallbackDialog, CallbackForm } from "./CallbackForm";
-import { ABOUT, CONTACT, FAQS, HERO, LOGO_ROWS, MEETINGS, NAV, PHONE, SERVICES, STATS, TEAM, TESTIMONIALS } from "./content";
+import { CallbackDialog } from "./CallbackForm";
+import { FAQS, HERO, LOGO_ROWS, NAV, PHONE, SERVICES, STATS, TESTIMONIALS } from "./content";
 
 // Private preview: kept out of search engines until approved.
 export const metadata: Metadata = { title: "Fundraising support", robots: { index: false, follow: false } };
@@ -12,7 +12,7 @@ export const metadata: Metadata = { title: "Fundraising support", robots: { inde
 const PILL = "inline-block rounded-full bg-[#0866f5] font-sans font-bold text-white hover:bg-[#0553cc]";
 
 const Callback = ({ small }: { small?: boolean }) => (
-  <a href="#contact" data-callback className={`${PILL} ${small ? "px-5 py-2.5 text-sm" : "px-12 py-4 text-lg"}`}>{HERO.cta}</a>
+  <button type="button" data-callback className={`${PILL} ${small ? "px-5 py-2.5 text-sm" : "px-12 py-4 text-lg"}`}>{HERO.cta}</button>
 );
 
 function Band({ id, title, children }: { id?: string; title: string; children: React.ReactNode }) {
@@ -127,32 +127,6 @@ export default async function Fundraising() {
         </div>
       </Band>
 
-      <Band id="investor-meetings" title={MEETINGS.heading}>
-        <p className="mx-auto mb-8 max-w-2xl text-center text-muted">{MEETINGS.intro}</p>
-        <Logos label="Investor logo" count={MEETINGS.logos} />
-      </Band>
-
-      <Band id="about" title={ABOUT.heading}>
-        <div className="mx-auto max-w-2xl space-y-4 text-center text-muted">{ABOUT.text.map((p) => <p key={p}>{p}</p>)}</div>
-        <h3 className="mb-6 mt-12 text-center text-2xl text-black">{ABOUT.teamHeading}</h3>
-        <ul className="mx-auto grid max-w-3xl gap-6 text-center sm:grid-cols-3">
-          {TEAM.map((n) => (
-            <li key={n}>
-              <div className="mx-auto grid h-40 w-40 place-items-center rounded-full bg-mist text-muted"><UserRound size={48} aria-hidden /></div>
-              <p className="mt-3 font-sans font-semibold text-black">[Team member name]</p>
-              <p className="text-sm text-muted">[Role]</p>
-            </li>
-          ))}
-        </ul>
-      </Band>
-
-      <Band id="contact" title={CONTACT.heading}>
-        <div className="mx-auto max-w-xl">
-          <p className="mb-6 text-center text-muted">{CONTACT.intro}</p>
-          <CallbackForm idPrefix="contact" />
-        </div>
-      </Band>
-
       <div className="mt-8 border-t border-line bg-mist font-sans text-sm text-ink">
         <div className={`${WRAP} grid gap-8 py-12 sm:grid-cols-2 md:grid-cols-4`}>
           <div>{logo}</div>
@@ -162,13 +136,11 @@ export default async function Fundraising() {
           </ul>
           <ul className="space-y-2">
             <li className="font-bold">Others</li>
-            <li><a href="#about">About Us</a></li>
-            <li><a href="#investor-meetings">Investor Meetings</a></li>
             <li><a href="#faqs">FAQs</a></li>
             <li><a href="/">{s.general.siteName}</a></li>
           </ul>
           <ul className="space-y-2">
-            <li className="font-bold">Contact Us</li>
+            <li className="font-bold">Get in touch</li>
             <li><a href={`mailto:${s.contact.email}`} className="break-words">{s.contact.email}</a></li>
             <li>{PHONE}</li>
           </ul>

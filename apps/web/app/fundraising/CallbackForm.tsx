@@ -4,7 +4,7 @@ import { X } from "lucide-react";
 import { Spinner } from "../_components/Spinner";
 import { POPUP } from "./content";
 
-export function CallbackForm({ idPrefix }: { idPrefix: string }) {
+function CallbackForm({ idPrefix }: { idPrefix: string }) {
   const [state, setState] = useState<"idle" | "sending" | "done">("idle");
   const [error, setError] = useState("");
   const startedAt = useRef(Date.now());
@@ -48,7 +48,7 @@ export function CallbackForm({ idPrefix }: { idPrefix: string }) {
   );
 }
 
-/** One popup for the page. Any link marked data-callback opens it; without JavaScript the link scrolls to the contact form. */
+/** One popup for the page. Any element marked data-callback opens it. */
 export function CallbackDialog() {
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
