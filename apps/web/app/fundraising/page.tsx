@@ -70,10 +70,6 @@ export default function Fundraising() {
         </ul>
       </Band>
 
-      <Band title="Our Success Stories">
-        <p className="text-center text-muted">Success stories are coming soon.</p>
-      </Band>
-
       <Band id="faqs" title="Frequently Asked Questions">
         <div className="mx-auto max-w-3xl border-b border-line">
           {FAQS.map((f) => (
