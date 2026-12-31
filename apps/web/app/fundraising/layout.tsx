@@ -4,6 +4,7 @@ import Link from "next/link";
 import { getOffices, getSettings } from "@northville/core";
 import { WRAP } from "../_components/ui";
 import { CallbackDialog } from "./CallbackForm";
+import { MobileNav } from "./MobileNav";
 import { NAV, PHONE, SERVICES } from "./content";
 import { Callback } from "./parts";
 
@@ -12,7 +13,7 @@ export const metadata: Metadata = { title: "Fundraising support", robots: { inde
 
 export default async function FundraisingLayout({ children }: { children: React.ReactNode }) {
   const [s, offices] = await Promise.all([getSettings(), getOffices()]);
-  const logo = s.general.logo ? <Image src={s.general.logo} alt={s.general.siteName} width={983} height={197} priority className="h-9 w-auto md:h-10" /> : <span className="font-sans font-bold">{s.general.siteName}</span>;
+  const logo = s.general.logo ? <Image src={s.general.logo} alt={s.general.siteName} width={983} height={197} priority className="h-9 w-auto max-w-full md:h-10" /> : <span className="font-sans font-bold">{s.general.siteName}</span>;
 
   return (
     <>
@@ -20,15 +21,16 @@ export default async function FundraisingLayout({ children }: { children: React.
       <style>{"body>header,body>footer{display:none}"}</style>
 
       <header className="sticky top-0 z-40 border-b border-white/10 bg-navy text-white">
-        <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-3 md:px-8 md:py-5">
+        <div className="mx-auto flex max-w-[1280px] items-center justify-between gap-x-6 gap-y-2 px-4 py-3 md:px-8 md:py-5">
           <Link href="/fundraising">{logo}</Link>
-          <nav aria-label="Page" className="order-last flex w-full gap-6 overflow-x-auto whitespace-nowrap font-sans text-sm font-medium text-white/85 lg:order-none lg:w-auto lg:text-sm">
+          <nav aria-label="Page" className="hidden gap-6 whitespace-nowrap font-sans text-sm font-medium text-white/85 lg:flex">
             {NAV.map((l) => <Link key={l.href} href={l.href} className="link-u py-1 hover:text-white">{l.label}</Link>)}
           </nav>
-          <div className="flex items-center gap-5">
+          <div className="hidden items-center gap-5 lg:flex">
             <span className="hidden font-sans font-semibold text-white md:block">{PHONE}</span>
             <Callback small />
           </div>
+          <MobileNav />
         </div>
       </header>
 

@@ -18,15 +18,16 @@ export function Band({ id, title, children, as: Tag = "h2" }: { id?: string; tit
 }
 
 export function Logos({ label, count }: { label: string; count: number }) {
+  // Phones: one sliding row, with a second copy of the tiles to make the loop seamless. Larger screens: a grid.
   return (
-    <ul className="grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-5">
-      {Array.from({ length: count }, (_, i) => (
-        <li key={i}>
-          <Reveal variant="zoom" delay={(i % 5) * 70}>
+    <div className="overflow-hidden motion-reduce:overflow-x-auto">
+      <ul className="logo-slide flex w-max sm:grid sm:w-auto sm:grid-cols-4 sm:gap-2 md:grid-cols-5" style={{ ["--t" as string]: `${count * 3}s` }}>
+        {Array.from({ length: count * 2 }, (_, i) => (
+          <li key={i} aria-hidden={i >= count || undefined} className={`mr-2 w-32 shrink-0 sm:mr-0 sm:w-auto ${i >= count ? "sm:hidden motion-reduce:hidden" : ""}`}>
             <div className="lift grid h-24 place-items-center border border-line bg-white px-2 text-center font-sans text-xs text-muted transition-colors hover:border-royal hover:text-royal">{label}</div>
-          </Reveal>
-        </li>
-      ))}
-    </ul>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
