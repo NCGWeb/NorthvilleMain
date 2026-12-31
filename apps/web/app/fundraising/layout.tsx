@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { getSettings } from "@northville/core";
+import { getOffices, getSettings } from "@northville/core";
 import { WRAP } from "../_components/ui";
 import { CallbackDialog } from "./CallbackForm";
 import { NAV, PHONE, SERVICES } from "./content";
@@ -11,7 +11,7 @@ import { Callback } from "./parts";
 export const metadata: Metadata = { title: "Fundraising support", robots: { index: false, follow: false } };
 
 export default async function FundraisingLayout({ children }: { children: React.ReactNode }) {
-  const s = await getSettings();
+  const [s, offices] = await Promise.all([getSettings(), getOffices()]);
   const logo = s.general.logo ? <Image src={s.general.logo} alt={s.general.siteName} width={983} height={197} priority className="h-9 w-auto md:h-10" /> : <span className="font-sans font-bold">{s.general.siteName}</span>;
 
   return (
@@ -35,21 +35,28 @@ export default async function FundraisingLayout({ children }: { children: React.
       {children}
 
       <div className="bg-navy font-sans text-sm text-white/75">
-        <div className={`${WRAP} grid gap-8 py-12 sm:grid-cols-2 md:grid-cols-4`}>
-          <div>{logo}</div>
-          <ul className="space-y-2">
+        <div className={`${WRAP} grid gap-8 py-12 sm:grid-cols-2 md:grid-cols-12`}>
+          <div className="md:col-span-3">{logo}</div>
+          <ul className="space-y-2 md:col-span-3">
             <li className="font-semibold text-sky">Services</li>
             {SERVICES.map((x) => <li key={x.name}><Link href="/fundraising#services">{x.name}</Link></li>)}
           </ul>
-          <ul className="space-y-2">
+          <ul className="space-y-2 md:col-span-2">
             <li className="font-semibold text-sky">Others</li>
             {NAV.slice(1).map((l) => <li key={l.href}><Link href={l.href}>{l.label}</Link></li>)}
             <li><a href="/">{s.general.siteName}</a></li>
           </ul>
-          <ul className="space-y-2">
+          <ul className="space-y-2 sm:col-span-2 md:col-span-4">
             <li className="font-semibold text-sky">Get in touch</li>
-            <li><a href={`mailto:${s.contact.email}`} className="break-words">{s.contact.email}</a></li>
-            <li>{PHONE}</li>
+            {s.contact.email && <li><a href={`mailto:${s.contact.email}`} className="[overflow-wrap:anywhere] hover:text-white">{s.contact.email}</a></li>}
+            {s.contact.phones.map((p) => <li key={p}><a href={`tel:${p.replace(/\s/g, "")}`} className="hover:text-white">{p}</a></li>)}
+            {s.contact.officeHours && <li className="text-white/60">{s.contact.officeHours}</li>}
+            {offices.map((o) => (
+              <li key={o.id} className="pt-2">
+                <span className="font-semibold text-white">{o.city}</span>
+                <address className="not-italic text-white/60">{o.address}</address>
+              </li>
+            ))}
           </ul>
         </div>
         <p className="border-t border-white/10 py-4 text-center text-white/60">© {new Date().getFullYear()} {s.general.copyright}. {s.text.footerRights}</p>
