@@ -2,7 +2,6 @@
 import { useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
 import { Spinner } from "../_components/Spinner";
-import { buttonClass } from "../_components/ui";
 import { POPUP } from "./content";
 
 export function CallbackForm({ idPrefix }: { idPrefix: string }) {
@@ -40,7 +39,7 @@ export function CallbackForm({ idPrefix }: { idPrefix: string }) {
         <input id={`${idPrefix}-phone`} name="phone" type="tel" required autoComplete="tel" className={field} />
       </label>
       <input name="website" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
-      <button disabled={state === "sending"} className={buttonClass("primary", "lg", "w-full justify-center disabled:opacity-70")}>
+      <button disabled={state === "sending"} className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#0866f5] px-6 py-4 font-semibold text-white hover:bg-[#0553cc] disabled:opacity-70">
         {state === "sending" && <Spinner />}
         {state === "sending" ? "Sending" : "Submit"}
       </button>

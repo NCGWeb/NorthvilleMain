@@ -5,6 +5,7 @@
 export const PHONE = "Number coming soon";
 
 export const NAV = [
+  { label: "Home", href: "#top" },
   { label: "Investor Meetings", href: "#investor-meetings" },
   { label: "Services", href: "#services" },
   { label: "About Us", href: "#about" },
@@ -13,19 +14,26 @@ export const NAV = [
 ];
 
 export const HERO = {
-  heading: "Meet investors one to one",
-  intro: "Raise equity, debt and grant funding with an advisor beside you.",
+  heading: "Get direct one-to-one meetings with investors",
+  intro: "Raise Equity, Debt & Grant Funding!",
   cta: "Get a Callback",
-  media: "Video or photo coming soon",
+  media: "Meeting picture coming soon",
+  caption: "[Investor name]",
 };
 
-export const STATS = ["Active investors", "Funding raised", "Pitch decks and business plans", "Startups supported for grants", "Debt partners", "Incubator partnerships"];
+export const STATS = [
+  { value: "XXXX", label: "Active Investors" },
+  { value: "XX cr", label: "Funding Raised" },
+  { value: "XXX", label: "Pitch Decks, Business Plans" },
+  { value: "XXX", label: "Startups Assisted for fundraising" },
+  { value: "XX", label: "Debt Partners" },
+  { value: "XX", label: "MOUs signed with Incubators" },
+];
 
 export const LOGO_ROWS = [
-  { heading: "Investor network", label: "Investor logo", count: 6 },
-  { heading: "Startup portfolio", label: "Startup logo", count: 12 },
-  { heading: "Equity partners", label: "Partner logo", count: 12 },
-  { heading: "Debt partners", label: "Lender logo", count: 12 },
+  { heading: "Startup Portfolio", label: "Startup logo", count: 15 },
+  { heading: "Equity Partners", label: "Partner logo", count: 20 },
+  { heading: "Debt Partners", label: "Lender logo", count: 15 },
 ];
 
 export const SERVICES = [
