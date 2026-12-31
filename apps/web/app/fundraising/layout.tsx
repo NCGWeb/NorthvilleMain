@@ -65,7 +65,7 @@ export default async function FundraisingLayout({ children }: { children: React.
         <p className="border-t border-white/10 py-4 text-center text-white/60">© {new Date().getFullYear()} {s.general.copyright}. {s.text.footerRights}</p>
       </div>
 
-      <a href={whatsappUrl(PHONE, WHATSAPP_MESSAGE)} target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp" className="lift fixed bottom-5 right-5 z-[60] grid h-14 w-14 place-items-center rounded-sm bg-[#25d366] text-white sm:bottom-6 sm:right-6">
+      <a href={whatsappUrl(PHONE, WHATSAPP_MESSAGE)} target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp" className="wa-float fixed bottom-5 right-5 z-[60] grid h-14 w-14 place-items-center rounded-full bg-[#25d366] text-white sm:bottom-6 sm:right-6">
         <WhatsappIcon size={30} />
       </a>
 

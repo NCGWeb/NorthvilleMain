@@ -101,3 +101,7 @@ a[data-pending="overlay"]::after { content: ""; position: absolute; top: 14px; r
 @media (max-width: 639px) and (prefers-reduced-motion: no-preference) {
   .logo-slide { animation: logo-slide var(--t, 45s) linear infinite; }
 }
+
+/* Fundraising page: the WhatsApp button drifts slowly up and down. */
+@keyframes wa-float { from { transform: translateY(0); } to { transform: translateY(-10px); } }
+@media (prefers-reduced-motion: no-preference) { .wa-float { animation: wa-float 1.8s ease-in-out infinite alternate; } }
