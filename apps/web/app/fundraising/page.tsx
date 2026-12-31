@@ -25,16 +25,7 @@ export default function Fundraising() {
   const [investors, ...partners] = LOGO_ROWS;
   return (
     <>
-      <div className="border-b border-line bg-white">
-        <div className={`${WRAP} flex flex-wrap items-center justify-between gap-x-6 gap-y-1 py-3 font-sans text-sm`}>
-          <nav aria-label="On this page" className="flex flex-wrap gap-x-5 gap-y-1">
-            {NAV.map((l) => <a key={l.href} href={l.href} className="link-u font-medium text-navy">{l.label}</a>)}
-          </nav>
-          <span className="font-semibold text-navy">{PHONE}</span>
-        </div>
-      </div>
-
-      <section className="mesh text-white">
+      <section className="mesh pt-16 text-white">
         <div className={`${WRAP} grid items-center gap-10 py-16 md:grid-cols-2 md:py-24`}>
           <div className="hero-in">
             <h1 className="text-[2.25rem] leading-[1.1] sm:text-5xl lg:text-[3.5rem]">{HERO.heading}</h1>
@@ -46,6 +37,15 @@ export default function Fundraising() {
           </div>
         </div>
       </section>
+
+      <div className="border-b border-line bg-white">
+        <div className={`${WRAP} flex flex-wrap items-center justify-between gap-x-6 gap-y-1 py-3 font-sans text-sm`}>
+          <nav aria-label="On this page" className="flex flex-wrap gap-x-5 gap-y-1">
+            {NAV.map((l) => <a key={l.href} href={l.href} className="link-u font-medium text-navy">{l.label}</a>)}
+          </nav>
+          <span className="font-semibold text-navy">{PHONE}</span>
+        </div>
+      </div>
 
       <Section>
         <SectionHead heading={investors!.heading} />
