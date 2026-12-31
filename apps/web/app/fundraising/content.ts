@@ -44,14 +44,13 @@ export const LOGO_ROWS: { heading: string; label: string; count: number; logos?:
 ];
 
 export const SERVICES = [
-  { name: "Equity Funding", text: "We help you prepare your round, shortlist investors who fit your stage and sector, and manage the conversations through to term sheet." },
-  { name: "Grant Funding", text: "We identify government and institutional grant schemes you are eligible for and help you put together a complete application." },
-  { name: "Debt Funding", text: "We assess how much debt your business can carry, approach suitable banks and lenders, and help you compare the offers." },
-  { name: "Pitch Deck", text: "A clear investor presentation covering the problem, market, traction, business model and the use of funds." },
-  { name: "Business Plan", text: "A structured plan with financial projections and stated assumptions that investors and lenders can test." },
-  { name: "Incubation Support", text: "Help with choosing incubator programmes, preparing applications and making good use of the support on offer." },
-  { name: "Acceleration Support", text: "Preparation for accelerator programmes, from the application through to interviews and demo day." },
-  { name: "Angel Funding", text: "Introductions to angel investors suited to early stage companies, with regular updates on where each conversation stands." },
+  { name: "Equity Funding", text: "Raise from investors who back businesses like yours. We shortlist from a network of 900+ investors, make the introductions and set up the meetings. We then support you through due diligence, valuation and the term sheet." },
+  { name: "Grant Funding", text: "Get funding without giving up equity. We find the government and private schemes that suit your business and check that you are eligible. Our team then prepares and files the application from start to finish." },
+  { name: "Debt Funding", text: "Borrow for growth and keep your ownership. We help you choose between bank loans, overdrafts, venture debt and revenue-based finance. We prepare your papers and work with the lender alongside you." },
+  { name: "Pitch Deck", text: "Tell your story in a way investors can follow. We build your deck from the numbers up, covering the problem, market, traction, financials and the ask. Already have a deck? We review it and send you clear feedback." },
+  { name: "Business Plan", text: "Put your plan and your numbers in one place. We prepare your business plan, financial model and valuation, ready for investors and lenders to check. You also get a plan your own team can run on." },
+  { name: "Startup Registrations & Certificates", text: "Get your startup officially recognised from the start. We help you get early certificates such as DPIIT Startup India recognition, MSME (Udyam) registration, GST registration and others your sector needs. We prepare the papers, file the applications and follow up until they are done." },
+  { name: "Angel Funding", text: "Raise your first cheque from people who invest early. We connect you with angel investors, angel networks and family offices that back young companies. Founders from day zero to pre-seed can also start on Founderstreet, our platform for early-stage startups." },
 ];
 
 export const TESTIMONIALS = [1, 2, 3];
